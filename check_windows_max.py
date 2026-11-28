@@ -7,7 +7,7 @@ verify_windows.py checks that each stored (u, t, m) gives a Sidon k-partition of
 This script checks the two other columns of the table of windows (Appendix B):
 
   * m is the longest window over all affine images x -> u*x + t (u a unit of Z_v);
-  * m_0, the largest m <= k with k*m*(m-1) < 2v, is at most m, as Proposition 4.3
+  * m_0, the largest m <= k with k*m*(m-1) < 2v, is at most m, as Proposition 3.8
     guarantees.
 
 Reading the image x -> u*x + t from s = 1 colours x by the class of u*x + t, so the window

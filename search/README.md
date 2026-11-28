@@ -1,7 +1,7 @@
-# The exact search (Section 5.4 of the paper)
+# The exact search (Section 5.5 of the paper)
 
 These are the programs of the exact search that found the partitions of `[81]` into eight
-Sidon sets and of `[102]` into nine, and that gave the negative results of Section 5.4. The
+Sidon sets and of `[102]` into nine, and that gave the negative results of Section 5.5. The
 partitions themselves are certified by `../verify.py --lower-only` and do not depend on this
 code; it is here so that the searches, including the negative results, can be repeated.
 

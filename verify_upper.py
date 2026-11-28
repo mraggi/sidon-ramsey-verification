@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the upper bounds SR(10) <= 132, SR(11) <= 158 and SR(12) <= 185 (Section 3.4 of the paper).
+"""Check the upper bounds SR(10) <= 132, SR(11) <= 158 and SR(12) <= 185 (Theorem 1.1; Sections 4.2 and 4.5 of the paper).
 
     python3 verify_upper.py [--threads N] [--g17]
 

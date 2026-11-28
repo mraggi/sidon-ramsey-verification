@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the fractional tiling of [108] by 12-element Sidon sets (paper, end of Section 3).
+"""Check the fractional tiling of [108] by 12-element Sidon sets (paper, Section 4.6).
 
     python3 check_tiling108.py
 
