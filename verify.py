@@ -26,12 +26,18 @@ def main():
     p.add_argument('--threads',type=int,default=24)
     p.add_argument('--work',type=Path,default=HERE/'verification')
     p.add_argument('--lower-only',action='store_true')
+    p.add_argument('--lower-file',type=Path,help='Check an alternate partition file instead of lower_partitions.json')
     a=p.parse_args();a.work.mkdir(parents=True,exist_ok=True)
     lower={}
-    lower_file=HERE/'lower_partitions.json'
+    lower_file=a.lower_file or HERE/'lower_partitions.json'
+    if a.lower_file is not None and not lower_file.is_file():p.error(f'no partition file: {lower_file}')
     if lower_file.exists():
-        for key,w in json.loads(lower_file.read_text()).items():
+        entries=json.loads(lower_file.read_text())
+        if not isinstance(entries,dict) or not entries:raise ValueError('expected a nonempty partition file')
+        for key,w in entries.items():
             n,k=w['n'],w['k'];parts=w['parts']
+            if type(n)!=int or type(k)!=int or n<1 or k<1:raise ValueError('invalid parameters')
+            if any(type(x)!=int for part in parts for x in part):raise ValueError('non-integer point')
             if len(parts)>k or any(not part for part in parts):raise ValueError('invalid number of parts')
             if sorted(x for part in parts for x in part)!=list(range(1,n+1)):raise ValueError('invalid partition')
             for part in parts:

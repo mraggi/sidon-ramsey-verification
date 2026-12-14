@@ -6,6 +6,14 @@ This repository contains what a referee needs to check the explicit examples and
 
 The verifications have not been formalized in a proof assistant. Section, table and figure numbers refer to the version of the paper of 2026-11-28.
 
+## Additional result for eight colours
+
+The separate [SR(8) supplement](sr8/README.md) includes two partitions of
+`[82]`, a weighted exact cover search and a [computer-assisted proof](sr8/proof.pdf)
+of SR(8) = 83. Run `python3 verify_sr8.py` for the witnesses or
+`python3 verify_sr8.py --upper` for the full verification. The original
+Table 1 data and verification commands below are preserved.
+
 ## What is checked, and how to run it
 
 | Command | What it checks | Time |
@@ -24,7 +32,7 @@ The verifications have not been formalized in a proof assistant. Section, table 
 
 - `verify.py`, `enumerate_sums.cpp`: the upper bound SR(9) <= 109 and the lower-bound partitions.
 - `certificates.json`: integer weights (with their common denominator) and the six 13-element sets (`large_sets`) used in the upper-bound proof.
-- `lower_partitions.json`: the strongest verified partition for each number of colours.
+- `lower_partitions.json`: the verified partitions reported in Table 1 of the original paper.
 - `windows.json`, `verify_windows.py`, `check_windows_max.py`: periodic-window bounds for more colours, and the maximality of each window.
 - `tiling108.json`, `check_tiling108.py`: the fractional tiling of `[108]`.
 - `verify_examples.py`: the small examples and figures of the paper.
