@@ -8,11 +8,9 @@ The verifications have not been formalized in a proof assistant. Section, table 
 
 ## Additional result for eight colours
 
-The separate [SR(8) supplement](sr8/README.md) includes two partitions of
-`[82]`, a weighted exact cover search and a [computer-assisted proof](sr8/proof.pdf)
-of SR(8) = 83. Run `python3 verify_sr8.py` for the witnesses or
-`python3 verify_sr8.py --upper` for the full verification. The original
-Table 1 data and verification commands below are preserved.
+SR(8) = 83 was obtained independently by two people after our paper appeared: **Maksim Rakhmanov**, who communicated it to us on 11 December 2026, and **Scott Stevens** ([@scottstevens](https://github.com/scottstevens)), who contributed the supplement in `sr8/` in [pull request #1](https://github.com/mraggi/sidon-ramsey-verification/pull/1) on 14 December 2026. Both partitions of `[82]` in `sr8/partitions.json` come from Stevens's search; partition B coincides, up to reflection and the order of the classes, with the partition of `[82]` in Rakhmanov's note. The proof and programs in `sr8/` are Stevens's.
+
+The separate [SR(8) supplement](sr8/README.md) includes these two partitions of `[82]`, a weighted exact cover search and a [computer-assisted proof](sr8/proof.pdf) of SR(8) = 83. Run `python3 verify_sr8.py` for the witnesses or `python3 verify_sr8.py --upper` for the full verification. The original Table 1 data and verification commands below are preserved.
 
 ## What is checked, and how to run it
 

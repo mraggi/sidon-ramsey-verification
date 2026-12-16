@@ -7,6 +7,8 @@ for completeness. This supplement builds on Sections 4 and 5.5 of
 [Roldán-Pensado, Raggi and Garibay](https://arxiv.org/abs/2611.41715v2).
 The original 81-point witness remains in the repository's Table 1 data.
 
+**Credit.** This supplement (proof, partitions and programs) was contributed by Scott Stevens ([@scottstevens](https://github.com/scottstevens)) in [pull request #1](https://github.com/mraggi/sidon-ramsey-verification/pull/1). Maksim Rakhmanov independently obtained SR(8) = 83 and communicated it to the authors of the paper on 11 December 2026; partition B coincides with his partition of `[82]` up to reflection and the order of the classes.
+
 ## How to check the result
 
 Run these commands from the repository root.
