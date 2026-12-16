@@ -1,0 +1,154 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,lmodern,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\definecolor{ink}{HTML}{163348}
+\definecolor{teal}{HTML}{006759}
+\hypersetup{pdftitle={The eighth Sidon--Ramsey number is 83},colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\sffamily\color{teal} PREPRINT\quad / \quad \seriesname}
+\rhead{\footnotesize\sffamily\color{ink}13 December 2026}
+\lfoot{\footnotesize\sffamily\color{ink} \shorttitle}
+\rfoot{\footnotesize\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\headline}[2]{{\color{ink}\LARGE\bfseries #1\par}\smallskip
+{\color{teal}\sffamily #2\par}\smallskip}
+\raggedbottom
+
+\newcommand{\seriesname}{ADDITIVE COMBINATORICS}
+\newcommand{\shorttitle}{The eighth Sidon--Ramsey number}
+\begin{document}
+\headline{The eighth Sidon--Ramsey number is 83}{Two explicit partitions and a computer-assisted proof of the upper bound}
+\textbf{Abstract.}
+An interval of 82 consecutive integers admits a partition into eight Sidon sets. We give two such partitions, inequivalent under reflection and permutation of the classes. To exclude 83 points we enumerate disjoint large classes, then solve four possible remaining size profiles by exact cover with integer cost bounds. Two implementations agree. The result narrows the previously reported interval $82\le\mathrm{SR}(8)\le86$ to one value.
+
+Let $[n]=\{1,\ldots,n\}$. A finite set $S$ is Sidon if all sums $x+y$ with $x,y\in S$ and $x\le y$ are distinct. This includes $x+x$. Let $\mathrm{SR}(k)$ be the least $n$ such that $[n]$ cannot be partitioned into at most $k$ Sidon sets. The earlier bounds follow from Espinosa-Garc\'ia and Pellicer [1] and Rold\'an-Pensado, Raggi and Garibay [2].
+
+\textbf{Theorem (computer-assisted).} $\mathrm{SR}(8)=83$.
+
+\section{The lower bound}
+Each row below is a color class. Reading the eight rows of either table gives one witness.
+\begin{center}
+\small\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{c|rrrrrrrrrrr}
+\toprule
+$A_1$&1&3&9&14&28&43&46&50&66&67&76\\
+$A_2$&5&6&11&18&33&42&53&56&72&74&82\\
+$A_3$&13&17&20&22&30&36&54&69&80&81&\\
+$A_4$&2&4&19&39&40&44&52&62&68&71&\\
+$A_5$&8&12&32&34&41&47&59&64&75&78&\\
+$A_6$&10&15&24&27&35&45&51&58&73&77&\\
+$A_7$&7&25&26&29&38&49&55&63&65&70&\\
+$A_8$&16&21&23&31&37&48&57&60&61&79&\\\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{c|rrrrrrrrrrr}
+\toprule
+$B_1$&4&7&18&20&24&45&52&57&67&75&76\\
+$B_2$&3&6&17&32&41&48&53&54&71&73&81\\
+$B_3$&2&10&11&28&30&33&40&44&65&80&\\
+$B_4$&8&9&27&34&39&42&56&66&77&79&\\
+$B_5$&5&23&25&31&38&47&50&61&78&82&\\
+$B_6$&12&13&15&22&37&51&55&63&68&74&\\
+$B_7$&1&19&21&26&43&49&58&59&62&70&\\
+$B_8$&14&16&29&35&36&46&60&64&69&72&\\\bottomrule
+\end{tabular}
+\end{center}
+In each partition the sorted concatenation is $1,\ldots,82$. The eight within-row sumset sizes are $66,66,55,55,55,55,55,55$, exactly $\binom{|S|+1}{2}$ for each row. Both endpoints belong to eleven-element classes in A and ten-element classes in B. This invariant separates the partitions even after reflection. Restriction to initial intervals proves $\mathrm{SR}(8)\ge83$.
+
+\newpage
+\section{A finite reduction for the upper bound}
+The argument combines the large classes and integer weights of [2, Section~4] with the exact cover search of [2, Section~5.5]. We use the weights to decide which class to try next. After each choice, we recompute the cost bound on the remaining classes.
+
+Within one class all positive pair differences must be distinct. Indeed two different pairs with the same positive difference yield an equal-sum collision by rearrangement. Conversely, if $a+b=c+d$ for different pairs with $a\le b$, $c\le d$ and $a<c$, then $c-a=b-d>0$ is a repeated difference, even if $c=d$. We translate $[83]$ to $\{0,\ldots,82\}$. A Sidon set of $m$ points is called an $m$-mark ruler.
+
+\textbf{Enumeration.} No 12-mark ruler fits, which also excludes any larger ruler by deletion. There are 15,958 eleven-mark rulers with minimum span 72, and 24,751,806 ten-mark rulers. The enumeration algorithms and independent checks are specified below. Join two eleven-mark rulers if they are disjoint. Any set of $t$ eleven-mark color classes induces a clique of size $t$. With at most ten marks in each remaining class, $83\le11t+10(8-t)$ forces $t\ge3$. We may pad with empty classes. The graph has no six-clique.
+
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$t$ & Cliques & Points left & Remaining class sizes\\\midrule
+2&9,328,232&61&Insufficient capacity\\
+3&130,576,218&50&$10,10,10,10,10$\\
+4&15,660,345&39&$10,10,10,9$\\
+5&2,142&28&$10,10,8$ or $10,9,9$\\
+6&0&17&No cliques\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sizes follow by distributing a deficit of $t-3$ among the remaining $8-t$ classes of capacity ten. Both implementations reject all completions of the three middle rows. Subject to these finite computations this gives $\mathrm{SR}(8)\le83$ and proves the theorem.
+
+\subsection{Generating all rulers}
+Both programs generate rulers of sizes ten through twelve, normalized to have least mark zero. Every translation fitting the board is included exactly once. The programs check that the eleven-mark catalogue has minimum span 72 and that the two large catalogues have the stated counts.
+
+\textbf{Increasing prefixes.} Given a prefix $S$ and its set $D$ of used positive differences, try each later point $x$. Its new differences $\{x-s:s\in S\}$ are distinct. Accept precisely when none belongs to $D$. The program stores $S$ as bits at positions $82-s$, so a right shift by $82-x$ gives all these differences. Update $D$ and omit any later point $y$ with $y-x$ already used. This only removes points that would fail the same test.
+
+If $q$ more marks are needed after $x$ to reach ten, their $q$ consecutive gaps must be distinct positive differences unused before the trial. Their sum is at least the sum of the $q$ smallest such integers. Prune when this much space is unavailable to the right of $x$. Record each ten-mark prefix and continue the recursion to eleven and twelve marks.
+
+\textbf{Fixed endpoints.} The other enumeration fixes $0,L$ with $45\le L\le82$ since ten marks require $45$ distinct positive differences. Insert interior marks in increasing order. Test new distances to the prefix and to $L$ against each other and all previous distances. The outermost gaps differ. We keep the orientation with larger final gap and emit both reflections.
+\newpage
+If at least $q\ge1$ gaps must still fit from the trial point to $L$, let $d_1<\cdots<d_q$ be the smallest unused differences \emph{before} that insertion. Write $a$ for the first gap, or zero if unknown. The required space is at least
+\[
+   d_1+\cdots+d_{q-1}+\max\{d_q,a+1\}.
+\]
+Indeed, all $q$ gaps are distinct and unused, and the last gap alone is at least $a+1$. Apply the first bound to all gaps and the second to the final gap together with the cheapest $q-1$ others.
+
+\textbf{Clique coverage.} Orient each edge toward the later ruler in a fixed order. Each clique has one increasing order. Extending through all common later neighbors visits it once. The first program compares masks to build a global graph. The second uses per-point incidence bitsets within the neighborhood of each first vertex. A failed completion with $t$ large classes never suppresses a search with $t+1$ large classes.
+\section{Completing a fixed clique}
+Let $W(R)=\sum_{i\in R} w_i$ for arbitrary nonnegative integer weights on the board. Suppose a completion needs $k\ge1$ ten-mark rulers and shorter classes of total cost at least $L$. The cheapest ten-mark ruler has cost at most
+\[
+ \left\lfloor\frac{W(R)-L}{k}\right\rfloor .
+\]
+Otherwise the $k$ rulers together cost more than $W(R)-L$. Sort the tens of any solution by cost, breaking ties in a fixed order. Its first ten passes the test. Removing it leaves a smaller instance to which the same argument applies. Trying all eligible tens in this order therefore preserves a path to every solution. The average may rise after removal, so a later class may exceed the current cutoff.
+
+\textbf{Three eleven-mark classes.} All five remaining rulers have ten marks. Take $L=0$ and $w_i=u_{\min(i,82-i)}$ where the entries of $u$, starting at index zero, are
+\[
+\begin{split}
+ &(100,97,92,89,84,80,75,72,68,64,60,57,54,52,48,45,42,39,37,34,31,\\
+ &\qquad 29,27,25,24,22,19,17,16,14,12,10,8,7,5,4,3,3,2,1,0,0).
+\end{split}
+\]
+The minimum ten-mark cost is 267. Exactly 130,084,672 triangles have residual cost at least $5\cdot267$. For two remaining classes, try one ruler and check its complement, or assign each residual point to either color with size and repeated-difference checks. A direct assignment need not enforce the earlier cost order since this only enlarges the tested set.
+
+\textbf{Four eleven-mark classes.} Use $w_i=\max(25-\min(i,82-i),0)$. The minimum costs at sizes nine and ten are 17 and 44. The nine-mark minimum follows from enumeration through span 49, since the endpoints alone cost at least $\mathrm{span}-32$. A separate ascending search excludes all nine-mark sets costing less than 17. Use $L=17$ for three tens and a nine. After choosing two tens, test all splits into a ten and a nine.
+
+\textbf{Five eleven-mark classes.} A successful completion must contain a ten since $3\cdot9<28$. Of the 2,142 residuals, 2,080 contain no ten, 58 contain one, and four contain two. For each of the 66 choices test both splits of the other 18 points, into ten and eight or into nine and nine. None succeeds.
+\newpage
+\section{Construction and verification}
+\textbf{Finding the witnesses.} On $[82]$, fix two disjoint eleven-mark rulers and cover the other 60 points with six tens. The catalogue contains 8,214 elevens and 17,249,580 tens. Of the 2,285,136 disjoint pairs of elevens, 1,142,922 remain after reflection. Sort the eleven-mark masks as unsigned integers with point $i$ at bit $i-1$. In lexicographic pair order, keep the lesser of each pair and its reflected pair, sorting both internally and retaining ties. A and B occur at zero-based indices 28,815 and 64,165. These examples give no count of all partitions.
+
+Use the weights of Section~3 with $u_{\min(i,81-i)}$ on zero-based positions. The table illustrates the first step for each successful pair. The rightmost column counts possible first tens when a solution is ordered by cost. More expensive tens remain eligible for subsequent steps.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Pair & Available tens & $W(R)$ & $\lfloor W(R)/6\rfloor$ & Eligible first tens\\\midrule
+A & 285,012 & 2,101 & 350 & 393\\
+B & 453,927 & 2,168 & 361 & 1,058\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Implementation.} To find eligible subsets, divide the board into 14 groups of at most six positions. For each group and each of its possible available masks, store the indices of tens whose local marks fit that mask. Intersecting the 14 bitsets gives exactly the tens contained in $R$. The constructive search scans eligible entries beyond the index. The first exclusion checks every cost lookup against the indexed range and stops with an error on overflow. The second exclusion uses direct scans of cost buckets.
+
+\textbf{Reproduction.} From the verification repository root use the following commands. The first checks the tables, all 462 unordered within-class sums per partition, positive differences, hashes and inequivalence. The second regenerates the two completions from the pair indices. The third runs both full exclusions.
+\begin{verbatim}
+python3 verify_sr8.py
+python3 verify_sr8.py --replay
+python3 verify_sr8.py --upper --threads 4
+\end{verbatim}
+The optional \verb|--search| mode starts from the first pair. The upper bound is independent of the discovery order. Both exclusions regenerate their inputs and test examples with known answers before traversing the graph. They share the reduction and weights. This is a computer-assisted proof whose validity depends on the computations. No general speedup or priority for the search rule is claimed.
+
+\subsection*{References}
+\small
+[1] M.~A.~Espinosa-Garc\'ia and D.~Pellicer, \href{https://doi.org/10.1016/j.dam.2025.07.002}{Update on Sidon--Ramsey numbers}, Discrete Applied Mathematics 378 (2026), 120--124.
+
+[2] E.~Rold\'an-Pensado, M.~Raggi and T.~Garibay, \href{https://arxiv.org/abs/2611.41715v2}{Bounds for Sidon-Ramsey and van der Waerden numbers}, arXiv:2611.41715v2 (2026). See the \href{https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/lower_partitions.json}{published 81-point data} and \href{https://anp2.com/projects/sidon-ramsey-8/}{public problem statement}.
+\end{document}
